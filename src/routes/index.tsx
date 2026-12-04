@@ -1,8 +1,15 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Zap, Cog, PackageSearch, ArrowRight } from "lucide-react";
+import { Zap, Cog, PackageSearch, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import heroImg from "@/assets/hero-industrial.jpg";
 import electricalImg from "@/assets/electrical.jpg";
-import mechanicalImg from "@/assets/mechanical.jpg";
+import mechanicalPumpImg from "@/assets/mechanical-pump.jpg";
+import vogelsang2Img from "@/assets/vogelsang 2.jpg";
+import wegImg from "@/assets/weg.jpg";
+import impellerImg from "@/assets/impeller.jpg";
+import electrical1Img from "@/assets/electrical 1.jpg";
+import electrical2Img from "@/assets/electrical 2.jpg";
+import sealHousingImg from "@/assets/seal housing.jpg";
 import sourcingImg from "@/assets/sourcing.jpg";
 import { CtaBanner, Section, SectionHeading } from "@/components/site/Bits";
 
@@ -33,7 +40,6 @@ const areas = [
     icon: Cog,
     title: "Mechanical",
     text: "Mechanical products and technical solutions for industrial requirements — pumps, bearings, seals, couplings, gearboxes, alignment and maintenance.",
-    img: mechanicalImg,
   },
   {
     icon: PackageSearch,
@@ -62,6 +68,142 @@ const repServices = [
   "Product representation",
   "Distributor development",
 ];
+
+function PhotoCarousel({
+  images,
+  label,
+  frameClassName = "h-44",
+  frameClassNameByIndex,
+}: {
+  images: { src: string; alt: string; contain?: boolean }[];
+  label: string;
+  frameClassName?: string;
+  frameClassNameByIndex?: Record<number, string>;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const showPrevious = () => {
+    setActiveIndex((current) => (current - 1 + images.length) % images.length);
+  };
+
+  const showNext = () => {
+    setActiveIndex((current) => (current + 1) % images.length);
+  };
+
+  useEffect(() => {
+    if (paused) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % images.length);
+    }, 5000);
+    return () => window.clearInterval(interval);
+  }, [paused, images.length]);
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = event.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) {
+      return;
+    }
+
+    const distance = touchStartX.current - event.changedTouches[0].clientX;
+    if (Math.abs(distance) > 40) {
+      distance > 0 ? showNext() : showPrevious();
+    }
+    touchStartX.current = null;
+  };
+
+  return (
+    <div
+      className={`relative w-full overflow-hidden ${frameClassNameByIndex?.[activeIndex] ?? frameClassName} transition-[height] duration-700 ease-in-out`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      role="region"
+      aria-label={label}
+    >
+      <div
+        className="flex h-full transition-transform duration-700 ease-in-out"
+        style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+      >
+        {images.map((image) => (
+          <img
+            key={image.src}
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            width={4000}
+            height={1800}
+            className={`h-full w-full shrink-0 object-center ${image.contain ? "bg-primary object-contain" : "object-cover"}`}
+          />
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={showPrevious}
+        className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-primary/75 text-primary-foreground shadow-card transition-colors hover:bg-primary"
+        aria-label={`Previous ${label}`}
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        onClick={showNext}
+        className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-primary/75 text-primary-foreground shadow-card transition-colors hover:bg-primary"
+        aria-label={`Next ${label}`}
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
+
+function MechanicalCarousel() {
+  return (
+    <PhotoCarousel
+      label="Mechanical photographs"
+      frameClassNameByIndex={{ 0: "aspect-[20/9]", 1: "aspect-[16/9]" }}
+      images={[
+        { src: mechanicalPumpImg, alt: "Multistage pump", contain: true },
+        { src: vogelsang2Img, alt: "Vogelsang 2 pump" },
+      ]}
+    />
+  );
+}
+
+function ElectricalCarousel() {
+  return (
+    <PhotoCarousel
+      label="Electrical photographs"
+      frameClassName="aspect-[20/9]"
+      images={[
+        { src: electrical1Img, alt: "Electrical equipment 1", contain: true },
+        { src: electrical2Img, alt: "Electrical equipment 2", contain: true },
+      ]}
+    />
+  );
+}
+
+function IndustrialCarousel() {
+  return (
+    <PhotoCarousel
+      label="Industrial Support photographs"
+      frameClassName="aspect-[16/9]"
+      images={[
+        { src: impellerImg, alt: "Pump impeller" },
+        { src: sealHousingImg, alt: "Pump seal housing" },
+        { src: wegImg, alt: "WEG motor", contain: true },
+      ]}
+    />
+  );
+}
 
 function Home() {
   return (
@@ -114,14 +256,22 @@ function Home() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {areas.map((area) => (
             <article key={area.title} className="border border-t-2 border-border border-t-accent bg-card shadow-card">
-              <img
-                src={area.img}
-                alt={area.title}
-                loading="lazy"
-                width={1200}
-                height={900}
-                className="h-44 w-full object-cover"
-              />
+              {area.title === "Electrical" ? (
+                <ElectricalCarousel />
+              ) : area.title === "Mechanical" ? (
+                <MechanicalCarousel />
+              ) : area.title === "Industrial Support" ? (
+                <IndustrialCarousel />
+              ) : (
+                <img
+                  src={sourcingImg}
+                  alt={area.title}
+                  loading="lazy"
+                  width={1200}
+                  height={900}
+                  className="h-44 w-full object-cover"
+                />
+              )}
               <div className="p-6">
                 <area.icon className="h-6 w-6 text-brand" strokeWidth={1.75} />
                 <h3 className="mt-4 text-lg font-bold">{area.title}</h3>
