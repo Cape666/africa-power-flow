@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CtaBanner, Section } from "@/components/site/Bits";
-import motorImage from "@/assets/electrical.jpg";
+import motorImage from "@/assets/electric motor.webp.webp";
 import { formatDate, getPost } from "@/data/posts";
 
 const articleUrl = "https://africa-power-flow.lovable.app/blog/choosing-the-right-industrial-electric-motor";

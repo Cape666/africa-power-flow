@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero, Section } from "@/components/site/Bits";
-import motorImage from "@/assets/electrical.jpg";
+import motorImage from "@/assets/electric motor.webp.webp";
 import { formatDate, publishedPosts } from "@/data/posts";
 
 const title = "Engineering Insights Blog — Motors, Pumps, Maintenance & Sourcing";

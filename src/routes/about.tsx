@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/site/Bits";
-import workshopImg from "@/assets/mechanical.jpg";
+import workshopImg from "@/assets/about.webp.webp";
 
 const title = "About Us — Technical-Commercial Sourcing for Industry";
 const description =

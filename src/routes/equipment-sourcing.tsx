@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { CheckList, CtaBanner, PageHero, Section, SectionHeading } from "@/components/site/Bits";
 import { Field, Select, SubmitButton, SuccessNote, TextArea, TextInput } from "@/components/site/FormBits";
-import sourcingImg from "@/assets/sourcing.jpg";
+import sourcingImg from "@/assets/equipment & sourcing.webp.webp";
 
 const title = "Industrial Equipment & Technical Sourcing";
 const description =
