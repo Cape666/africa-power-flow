@@ -104,7 +104,11 @@ function PhotoCarousel({
   }, [paused, images.length]);
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = event.touches[0].clientX;
+    const touch = event.touches[0];
+    if (!touch) {
+      return;
+    }
+    touchStartX.current = touch.clientX;
   };
 
   const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
@@ -112,7 +116,13 @@ function PhotoCarousel({
       return;
     }
 
-    const distance = touchStartX.current - event.changedTouches[0].clientX;
+    const touch = event.changedTouches[0];
+    if (!touch) {
+      touchStartX.current = null;
+      return;
+    }
+
+    const distance = touchStartX.current - touch.clientX;
     if (Math.abs(distance) > 40) {
       distance > 0 ? showNext() : showPrevious();
     }
