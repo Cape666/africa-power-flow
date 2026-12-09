@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Zap, Cog, PackageSearch, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import heroImg from "@/assets/hero-industrial.jpg";
-import electricalImg from "@/assets/electrical.jpg";
 import mechanicalPumpImg from "@/assets/mechanical-pump.webp.webp";
 import vogelsang2Img from "@/assets/vogelsang-2.webp.webp";
 import wegImg from "@/assets/weg_11zon.webp";
@@ -10,7 +9,6 @@ import impellerImg from "@/assets/impeller.webp.webp";
 import electrical1Img from "@/assets/electrical-1.webp.webp";
 import electrical2Img from "@/assets/electrical-2.webp.webp";
 import sealHousingImg from "@/assets/seal-housing.webp.webp";
-import sourcingImg from "@/assets/sourcing.jpg";
 import { CtaBanner, Section, SectionHeading } from "@/components/site/Bits";
 
 const title = "Source the Right Industrial Solution";
@@ -34,7 +32,6 @@ const areas = [
     icon: Zap,
     title: "Electrical",
     text: "Electrical products and technical solutions for industrial requirements — electric motors, alternators, testing, maintenance and related equipment.",
-    img: electricalImg,
   },
   {
     icon: Cog,
@@ -45,7 +42,6 @@ const areas = [
     icon: PackageSearch,
     title: "Industrial Support",
     text: "Industrial equipment, spare parts, maintenance support, repair services and other technical requirements.",
-    img: sourcingImg,
   },
 ];
 
@@ -272,16 +268,7 @@ function Home() {
                 <MechanicalCarousel />
               ) : area.title === "Industrial Support" ? (
                 <IndustrialCarousel />
-              ) : (
-                <img
-                  src={sourcingImg}
-                  alt={area.title}
-                  loading="lazy"
-                  width={1200}
-                  height={900}
-                  className="h-44 w-full object-cover"
-                />
-              )}
+              ) : null}
               <div className="p-6">
                 <area.icon className="h-6 w-6 text-brand" strokeWidth={1.75} />
                 <h3 className="mt-4 text-lg font-bold">{area.title}</h3>
